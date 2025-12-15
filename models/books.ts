@@ -1,28 +1,25 @@
-import  mongoose, { Schema, model, models} from "mongoose";
+import { Schema, model, models, type Model } from "mongoose";
 
-export interface Book {
+export type Book = {
   title: string;
   author: string;
   price: number;
-  coverImage: string;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
+  coverImage?: string;
+};
 
-const BookSchema = new Schema<Book>({
-    title: String,
-    author: String,
-    price: Number,
-    coverImage: String,
-    createdAt: {
-        type: Date,
-        default: Date.now,
-    },
-    updatedAt: {
-        type: Date,
-        default: Date.now,
-    },
-});
+const BookSchema = new Schema<Book>(
+  {
+    title: { type: String, required: true, trim: true },
+    author: { type: String, required: true, trim: true },
+    price: { type: Number, required: true, min: 0 },
+    coverImage: { type: String, required: false },
+  },
+  {
+    timestamps: true, // adds createdAt + updatedAt
+  }
+);
 
-const Book = model<Book>("Book", BookSchema);
-export default Book;
+// Prevent model overwrite errors in development due to hot reloads.
+const BookModel = (models.Book as Model<Book>) || model<Book>("Book", BookSchema);
+
+export default BookModel;

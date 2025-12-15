@@ -1,21 +1,9 @@
-import mongoose from 'mongoose';
-const MONGODB_URI = process.env.MONGODB_URI;
+// Backwards-compatible wrapper around the new connection helper.
+// Prefer importing `connectMongo` directly from `lib/mongodb` in new code.
 
+import type mongoose from "mongoose";
+import { connectMongo } from "./mongodb";
 
-const connection = {
-    isConnected: 0,
+export default async function connectDb(): Promise<typeof mongoose> {
+  return connectMongo();
 }
-
-const connectDb = async () => {
-    if (connection.isConnected) {
-        return;
-    }
-    try {
-        const db = await mongoose.connect(MONGODB_URI!);
-        connection.isConnected = db.connections[0].readyState;
-        console.log("Database connected");
-    } catch (error) {
-        console.log("Database connection error", error);
-    }
-}
-export default connectDb;

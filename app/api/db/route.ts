@@ -1,13 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
-// import books from "@/lib/books";
-
-import connectDb from '@/lib/connectDb';
+import { NextResponse } from "next/server";
+import { connectMongo } from "@/lib/mongodb";
 
 export async function GET() {
-  await connectDb();
-  return Response.json({ 
+  await connectMongo();
+
+  return NextResponse.json({
     message: "connected successfully",
-
-   });
+  });
 }
-

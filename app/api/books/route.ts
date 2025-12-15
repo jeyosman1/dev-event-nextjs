@@ -1,38 +1,48 @@
-import React from 'react'
 import { NextRequest, NextResponse } from "next/server";
-import connectDb from '@/lib/connectDb';
-import Book from '@/models/books';
+import { connectMongo } from "@/lib/mongodb";
+import Book from "@/models/books";
 
 export async function GET() {
-  await connectDb();
-  const books = await Book.find({});
+  await connectMongo();
 
-  return NextResponse.json({ 
+  const books = await Book.find({}).lean();
+
+  return NextResponse.json({
     success: true,
-    books 
+    books,
   });
 }
+
 export async function POST(request: NextRequest) {
- try {
-  await connectDb();
-  const body = await request.json();
-  const book = await Book.create(
-    {
-      title: body.title,
-      author: body.author,
-      price: body.price,
-      coverImage: body.coverImage
-    });
-  return NextResponse.json({ 
-    success: true,
-      book
-   });
- } catch (error) {
-  console.log(error);
-  return NextResponse.json({ 
-    success: false,
-    error
-  });
- }
-}
+  try {
+    await connectMongo();
 
+    const body: unknown = await request.json();
+    const data = body as Partial<{
+      title: string;
+      author: string;
+      price: number;
+      coverImage?: string;
+    }>;
+
+    const book = await Book.create({
+      title: data.title,
+      author: data.author,
+      price: data.price,
+      coverImage: data.coverImage,
+    });
+
+    return NextResponse.json({
+      success: true,
+      book,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 }
+    );
+  }
+}
