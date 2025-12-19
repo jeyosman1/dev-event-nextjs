@@ -1,0 +1,4 @@
+- [x] Fix import in app/api/events/route.ts: change `clientPromise from "@/lib/mongodb"` to `connectDB from "@/lib/mongoose"`
+- [x] Update the GET function to use `connectDB()` and `mongoose.connection.db`
+- [x] Update the POST function to use `connectDB()` and `mongoose.connection.db`
+- [x] Test the API by running the dev server

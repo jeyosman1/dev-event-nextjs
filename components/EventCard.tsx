@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 interface Props {
     title: string;
@@ -11,22 +10,23 @@ interface Props {
 }
 
 const EventCard = ({ title, image, slug, location, date, time }: Props) => {
+  const imageSrc = image.startsWith('http') ? image : image.startsWith('/') ? image : `/images/${image}`;
   return (
     <div id="event-card">
       <Link href={`/events/${slug}`}>
-        <Image src={image} alt={title} width={410} height={300} className="poster"/>
+        <img src={imageSrc} alt={title} width={410} height={300} className="poster"/>
         <p className="title">{title}</p>
         <div className="flex flex-row gap-2 items-center">
-          <Image src="/icons/pin.svg" alt="Location" width={14} height={14} />
+          <img src="/icons/pin.svg" alt="Location" width={14} height={14} />
           <p className="location">{location}</p>
         </div>
         <div className="datetime">
           <div>
-            <Image src="/icons/calendar.svg" alt="Date" width={14} height={14} />
+            <img src="/icons/calendar.svg" alt="Date" width={14} height={14} />
             <p className="date">{date}</p>
           </div>
           <div>
-            <Image src="/icons/clock.svg" alt="Time" width={14} height={14} />
+            <img src="/icons/clock.svg" alt="Time" width={14} height={14} />
             <p className="time">{time}</p>
           </div>
         </div>
